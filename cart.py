@@ -2,7 +2,7 @@
 
 
 def add_item(cart, name, qty=1):
-    cart[name] = cart.get(name, 0) + qty
+    cart[name] = cart.get(name, 0) + max(qty, 0)
     return cart
 
 
@@ -19,3 +19,6 @@ def item_count(cart):
 
 def cheapest_price(prices):
     return min(prices.values())
+
+def free_shipping(total, limit):
+return total >= limit
